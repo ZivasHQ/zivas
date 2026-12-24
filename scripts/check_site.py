@@ -12,7 +12,7 @@ ROOT = Path(__file__).resolve().parents[1]
 PAGES = [
     "index.html", "company.html", "features.html", "institutions.html",
     "lecturers.html", "students.html", "services.html", "how-it-works.html",
-    "early-access.html", "faq.html", "privacy.html", "terms.html",
+    "early-access.html", "faq.html", "pricing.html", "privacy.html", "terms.html",
     "about.html", "book-demo.html", "404.html",
 ]
 BASE = "https://zivas.online/"
