@@ -31,7 +31,7 @@ Live video classes are intentionally outside the product scope. Do not invent fe
 
 ## Contact
 
-- Email: support.zivas@gmail.com
+- Email: support@zivas.app
 - Phone / WhatsApp: +234 811 180 1272
 
 ## Local preview
