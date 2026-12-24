@@ -62,7 +62,7 @@
       if (status) {
         status.textContent = "Your email application is opening with the request prepared. Review it and press Send to complete your enquiry.";
       }
-      window.location.href = "mailto:support.zivas@gmail.com?subject=" + subject + "&body=" + body;
+      window.location.href = "mailto:support@zivas.app?subject=" + subject + "&body=" + body;
     });
   }
 })();
