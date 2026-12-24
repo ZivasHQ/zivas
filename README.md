@@ -8,7 +8,7 @@ ZIVAS is a focused academic operations platform for schools, colleges and univer
 
 **Brand promise:** Make academic activity visible, measurable and manageable.
 
-The site should communicate clarity over clutter, connected academic operations rather than another bloated all-in-one LMS, educator-led decisions and institutional oversight, and honest distinction between available production capabilities and work in development.
+The site should communicate ZIVAS as a complete academic operations and education platform for institutions, educators and learners. Cover institutional administration, teaching workflows, assessment, attendance, student progress, academic risk detection and intervention, analytics, low-data/offline learning and AI-assisted grading as one supporting capability—not as the entire product. Keep educator-led decisions, institutional oversight and honest product claims.
 
 Live video classes are intentionally outside the product scope. Do not invent features, customer logos, testimonials, integrations, certifications, performance claims or public pricing.
 
@@ -16,9 +16,9 @@ Live video classes are intentionally outside the product scope. Do not invent fe
 
 - Describe only capabilities verified in the production frontend/backend.
 - Institutional CBT examinations are in development and are not yet available end to end.
-- AI-assisted grading endpoints are currently disabled; manual grading remains available.
-- Uploaded learning resources can be saved locally for offline access after the user downloads them while online. This is not full offline application functionality; external YouTube and Google Drive links still require internet.
-- Do not publish public pricing on this website.
+- AI-assisted grading is available; AI prepares rubric-guided drafts and lecturers review and approve grades before publication.
+- Low-data and offline functionality is available for supported learning materials; external YouTube and Google Drive links may still require internet.
+- Public pricing is displayed on pricing.html and loaded from the public subscription-plan API. Never hardcode plan prices in the static website.
 - The demo request form prepares an email for the visitor to review and send. It does not submit data to a website server.
 
 ## Design system
