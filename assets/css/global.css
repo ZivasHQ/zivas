@@ -768,7 +768,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 .team-photo span{padding:10px 14px;border:1px dashed #91b8af;border-radius:999px;background:rgba(255,255,255,.68);font-size:9px;font-weight:850;letter-spacing:.13em}
 .team-socials{position:absolute;inset:0;z-index:2;display:flex;align-items:center;justify-content:center;gap:12px;border-radius:50%;background:rgba(7,27,42,.82);opacity:0;visibility:hidden;transition:opacity .22s ease,visibility .22s ease}
 .team-card:hover .team-socials,.team-card:focus-within .team-socials{opacity:1;visibility:visible}
-.team-socials a{display:grid;place-items:center;width:42px;height:42px;border:1px solid rgba(255,255,255,.45);border-radius:50%;background:rgba(255,255,255,.1);color:#fff;font-family:Arial,sans-serif;font-size:16px;font-weight:800;text-decoration:none;transition:background .18s ease,transform .18s ease}
+.team-socials a{display:grid;place-items:center;width:42px;height:42px;border:1px solid rgba(255,255,255,.45);border-radius:50%;background:rgba(255,255,255,.1);color:#fff;font-size:16px;font-weight:800;text-decoration:none;transition:background .18s ease,transform .18s ease}
 .team-socials a:hover,.team-socials a:focus-visible{background:var(--accent-strong);transform:translateY(-3px);outline:2px solid #fff;outline-offset:2px}
 .team-card-copy{padding:0 12px}
 .team-role{margin-bottom:7px;color:var(--accent-strong);font-size:10px;letter-spacing:.12em}
