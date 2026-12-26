@@ -11,7 +11,7 @@
   --accent-soft:#e5f7f3;
   --line:#dce6e8;
   --paper:#f5f8f7;
-  --white:#fff;
+  --white:var(--zv-white);
   --max:1200px;
   --radius:18px;
   --shadow:0 18px 55px rgba(7,27,42,.10);
@@ -826,3 +826,23 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 img{max-width:100%;height:auto}
 @media(max-width:600px){.wrap{width:calc(100% - 32px)}.section{padding:var(--zv-space-6) 0}.team-grid{grid-template-columns:1fr;gap:var(--zv-space-6)}.team-portrait{width:min(100%,240px)}.page-hero{padding:var(--zv-space-6) 0}.nav-wrap{gap:12px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important}}
+
+
+/* Final enforcement: use only the ZIVAS v0.1 font, palette and surfaces. */
+*,*::before,*::after{font-family:var(--zv-font)!important}
+:where(.hero,.hero-institutional,.hero:before,.hero:after,.page-hero,.page-hero:before,.page-hero:after,.v2-hero,.v2-hero:before,.v2-hero:after,.cta-band,.pricing-contact){background-image:none!important;box-shadow:none!important}
+:where(.hero,.hero-institutional,.page-hero,.v2-hero,.section.dark,.footer,.cta-band,.pricing-contact){background-color:var(--zv-navy)!important;color:var(--zv-white)!important}
+:where(.section,.section.soft,.v2-section,.trust-strip){background-image:none!important;box-shadow:none!important}
+:where(.section,.v2-section){background-color:var(--zv-white-cool)}
+:where(.section.soft){background-color:var(--zv-ice)!important}
+:where(.feature-card,.solution-card,.service,.contact-card,.status-card,.faq-item,.team-card,.pricing-comparison-wrap,.shot-card){box-shadow:none!important;border-radius:var(--zv-corner)!important}
+:where(.feature-card,.service,.contact-card,.status-card,.faq-item,.team-card,.pricing-comparison-wrap){background:var(--zv-white)!important;border-color:var(--zv-border)!important}
+:where(.solution,.workflow article,.principle-grid article){background:var(--zv-navy-surface)!important;border-color:var(--zv-navy-border)!important}
+:where(.hero-copy>p,.page-hero p,.v2-hero-lead,.section.dark p,.footer p,.footer a){color:var(--zv-on-navy-muted)!important}
+:where(.section p,.section li,.prose p,.prose li){color:var(--zv-slate)}
+:where(.eyebrow-dark,.team-role,.contact-card a,.prose a){color:var(--zv-teal-deep)!important}
+:where(.hero,.page-hero,.v2-hero) .eyebrow{color:var(--zv-teal)!important}
+:where(.btn,.menu-toggle,.feature-icon,.status-label,.pill){border-radius:var(--zv-corner)!important;box-shadow:none!important}
+:where(.feature-card,.service,.solution,.workflow article,.principle-grid article,.status-card,.contact-card,.faq-item,.team-card,.shot-card,.pricing-note,.pricing-contact){background-image:none!important}
+:where(.feature-card,.service,.solution,.workflow article,.principle-grid article,.status-card,.contact-card,.faq-item,.team-card,.shot-card,.pricing-note){box-shadow:none!important}
+@media(max-width:820px){.nav-links{background:var(--zv-navy)!important;border-color:var(--zv-navy-border)!important}}
