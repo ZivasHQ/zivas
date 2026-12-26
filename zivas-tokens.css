@@ -1,6 +1,7 @@
 /* ZIVAS design tokens — source of truth for website colours and sizes. */
 :root {
   --zv-navy: #0F1A2E;
+  --zv-white: #FFFFFF;
   --zv-teal: #2BB8AF;
   --zv-teal-deep: #0B7A6E;
   --zv-ice: #EAF6F4;
