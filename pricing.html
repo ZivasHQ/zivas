@@ -40,7 +40,7 @@
   const status = document.getElementById("pricing-status");
   const root = document.getElementById("pricing-plans");
   const money = value => new Intl.NumberFormat("en-NG", {style:"currency",currency:"NGN",maximumFractionDigits:0}).format(value / 100);
-  const label = value => String(value).replace(/_/g," ").replace(/\\b\\w/g, c => c.toUpperCase());
+  const label = value => String(value).replace(/_/g," ").replace(/\b\w/g, c => c.toUpperCase());
   const monthlyPrice = p => p.monthly_price_kobo ?? (p.billing_interval === "monthly" ? p.price_kobo : (p.yearly_price_kobo != null ? Math.ceil(p.yearly_price_kobo / 12) : null));
   const yearlyPrice = p => p.yearly_price_kobo ?? (p.billing_interval === "yearly" ? p.price_kobo : (monthlyPrice(p) != null ? Math.round(monthlyPrice(p) * 12 * (100 - Number(p.yearly_discount_percent || 0)) / 100) : null));
   const priceText = (p, months) => {
