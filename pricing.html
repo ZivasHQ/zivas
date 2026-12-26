@@ -39,63 +39,136 @@
   const endpoint = "https://api.zivas.app/api/v1/institutions/plans/";
   const status = document.getElementById("pricing-status");
   const root = document.getElementById("pricing-plans");
-  const tabs = [...document.querySelectorAll("[data-account]")];
-  let plans = [];
-  let account = "INSTITUTION";
   const money = value => new Intl.NumberFormat("en-NG", {style:"currency",currency:"NGN",maximumFractionDigits:0}).format(value / 100);
   const label = value => String(value).replace(/_/g," ").replace(/\b\w/g, c => c.toUpperCase());
-  const visibleToAccount = p => p.account_type === "ALL" || p.account_type === account;
   const monthlyPrice = p => p.monthly_price_kobo ?? (p.billing_interval === "monthly" ? p.price_kobo : (p.yearly_price_kobo != null ? Math.ceil(p.yearly_price_kobo / 12) : null));
   const yearlyPrice = p => p.yearly_price_kobo ?? (p.billing_interval === "yearly" ? p.price_kobo : (monthlyPrice(p) != null ? Math.round(monthlyPrice(p) * 12 * (100 - Number(p.yearly_discount_percent || 0)) / 100) : null));
-  const amountFor = (p, months) => months === 12 ? yearlyPrice(p) : (monthlyPrice(p) == null ? null : monthlyPrice(p) * months);
-  const planDetails = p => {
-    const limits = Object.entries(p.limits || {}).filter(([k,v]) => ["students","lecturers","courses","storage_mb","assignments"].includes(k) && v !== false).map(([k,v]) => label(k) + ": " + (v == null ? "Unlimited" : v));
-    const features = Object.entries(p.features || {}).filter(([,v]) => v === true).map(([k]) => label(k));
-    return [...limits,...features].slice(0,10);
+  const priceText = (p, months) => {
+    if (String(p.tier || "").toUpperCase() === "FREE") return "Free";
+    const amount = months === 12 ? yearlyPrice(p) : monthlyPrice(p);
+    return amount != null && amount > 0 ? money(months === 12 ? amount : amount) : "Contact us";
   };
-  function render() {
-    const selected = plans.filter(visibleToAccount);
-    root.replaceChildren();
-    if (!selected.length) {
-      status.hidden = false;
-      status.textContent = "There are no published plans in this account category yet. Contact support@zivas.app to discuss access.";
-      return;
-    }
-    status.hidden = true;
-    selected.forEach(p => {
-      const durations = [...new Set((Array.isArray(p.available_durations_months) && p.available_durations_months.length ? p.available_durations_months : [1,12]).map(Number).filter(n => Number.isInteger(n) && n > 0 && n <= 36))].sort((a,b)=>a-b);
-      const initial = durations.includes(12) ? 12 : durations[0];
-      const tier = String(p.tier || "").toUpperCase();
-      const isFree = tier === "FREE";
-      const card = document.createElement("article"); card.className = "pricing-card" + (tier === "STANDARD" ? " is-featured" : "");
-      const badge = document.createElement("span"); badge.className = "pricing-badge"; badge.textContent = isFree ? "Free access" : tier === "ENTERPRISE" ? "Institutional scale" : account === "INDIVIDUAL" ? "Educator plan" : "Institution plan";
-      const title = document.createElement("h3"); title.textContent = p.name || label(tier);
-      const desc = document.createElement("p"); desc.className = "plan-description"; desc.textContent = p.description || "A focused set of tools for academic work.";
-      const price = document.createElement("p"); price.className = "pricing-price";
-      const amountText = document.createElement("strong"); const suffix = document.createElement("span");
-      const term = document.createElement("p"); term.className = "pricing-term";
-      const updatePrice = months => {
-        const amount = amountFor(p, months);
-        amountText.textContent = isFree ? "Free" : amount != null && amount > 0 ? money(amount) : "Custom";
-        suffix.textContent = isFree ? "" : amount != null && amount > 0 ? (months === 12 ? "/ year" : "/ " + months + " months") : "Contact us";
-        term.textContent = months === 12 && Number(p.yearly_discount_percent) > 0 ? "Includes " + p.yearly_discount_percent + "% yearly discount." : "";
-      };
-      price.append(amountText,suffix); updatePrice(initial);
-      const durationLabel = document.createElement("label"); durationLabel.className = "pricing-duration"; durationLabel.textContent = "Subscription duration";
-      const select = document.createElement("select"); select.setAttribute("aria-label","Subscription duration for " + title.textContent);
-      durations.forEach(months => { const option = document.createElement("option"); option.value = String(months); option.textContent = months === 12 ? "12 months (yearly)" : months + " month" + (months === 1 ? "" : "s"); select.append(option); });
-      select.value = String(initial); select.addEventListener("change",() => updatePrice(Number(select.value))); durationLabel.append(select);
-      const list = document.createElement("ul"); list.className = "pricing-features";
-      const details = planDetails(p); (details.length ? details : ["Core ZIVAS academic workflows"]).forEach(value => { const li = document.createElement("li"); li.textContent = value; list.append(li); });
-      const cta = document.createElement("a"); cta.className = "btn btn-primary";
-      if (account === "INDIVIDUAL") { cta.href = "mailto:support@zivas.app?subject=ZIVAS%20independent%20educator%20subscription"; cta.textContent = "Enquire about this plan"; }
-      else if (tier === "ENTERPRISE") { cta.href = "early-access.html"; cta.textContent = "Discuss an institutional plan"; }
-      else { cta.href = "https://zivas.app/"; cta.target = "_blank"; cta.rel = "noopener noreferrer"; cta.textContent = isFree ? "Get started" : "Subscribe in ZIVAS"; }
-      card.append(badge,title,desc,price,durationLabel,term,list,cta); root.append(card);
+  const valueText = value => value === null ? "Unlimited" : value === true ? "Included" : value === false ? "Not included" : value === undefined ? "Not specified" : typeof value === "object" ? JSON.stringify(value) : String(value);
+  const getRows = plans => {
+    const keys = new Set(["students"]);
+    plans.forEach(p => {
+      Object.keys(p.limits || {}).forEach(k => keys.add(k));
+      Object.keys(p.features || {}).forEach(k => keys.add(k));
     });
+    const rows = [...keys].filter(k => k !== "students" || plans.some(p => p.limits && Object.prototype.hasOwnProperty.call(p.limits,k)));
+    return rows.map(key => ({
+      label: key === "students" ? "Student accounts" : label(key),
+      values: plans.map(p => {
+        if (p.limits && Object.prototype.hasOwnProperty.call(p.limits,key)) return valueText(p.limits[key]);
+        if (p.features && Object.prototype.hasOwnProperty.call(p.features,key)) return valueText(p.features[key]);
+        return "Not specified";
+      })
+    }));
+  };
+  function render(plans) {
+    root.replaceChildren();
+    const ordered = ["FREE","STANDARD","ENTERPRISE"].map(tier => plans.find(p => String(p.tier || "").toUpperCase() === tier)).filter(Boolean);
+    if (!ordered.length) throw new Error("No published plans were returned.");
+    const tableWrap = document.createElement("div");
+    tableWrap.className = "pricing-comparison-wrap";
+    const table = document.createElement("table");
+    table.className = "pricing-comparison";
+    const thead = document.createElement("thead");
+    const headRow = document.createElement("tr");
+    const featureHead = document.createElement("th");
+    featureHead.scope = "col";
+    featureHead.textContent = "What’s included";
+    headRow.append(featureHead);
+    ordered.forEach(p => {
+      const th = document.createElement("th");
+      th.scope = "col";
+      const tier = String(p.tier || "").toUpperCase();
+      th.className = tier === "STANDARD" ? "is-featured" : "";
+      const name = document.createElement("strong");
+      name.textContent = p.name || label(tier);
+      const badge = document.createElement("span");
+      badge.className = "comparison-tier";
+      badge.textContent = tier === "FREE" ? "Get started" : tier === "STANDARD" ? "Most popular" : "For institutions";
+      const monthly = document.createElement("span");
+      monthly.className = "comparison-price";
+      monthly.textContent = priceText(p,1);
+      const monthLabel = document.createElement("small");
+      monthLabel.textContent = tier === "FREE" ? "No subscription fee" : "per month";
+      const yearly = document.createElement("span");
+      yearly.className = "comparison-yearly";
+      yearly.textContent = tier === "FREE" ? "Free yearly" : priceText(p,12) + " / year";
+      th.append(name,badge,monthly,monthLabel,yearly);
+      headRow.append(th);
+    });
+    thead.append(headRow);
+    table.append(thead);
+    const tbody = document.createElement("tbody");
+    const categoryRow = document.createElement("tr");
+    const categoryTitle = document.createElement("th");
+    categoryTitle.scope = "row";
+    categoryTitle.textContent = "Available to";
+    categoryRow.append(categoryTitle);
+    ordered.forEach(p => {
+      const td = document.createElement("td");
+      const account = p.account_type || "ALL";
+      td.textContent = account === "ALL" ? "Institutions & individuals" : account === "INDIVIDUAL" ? "Independent educators" : account === "INSTITUTION" ? "Institutions" : label(account);
+      categoryRow.append(td);
+    });
+    tbody.append(categoryRow);
+    getRows(ordered).forEach(row => {
+      const tr = document.createElement("tr");
+      const th = document.createElement("th");
+      th.scope = "row";
+      th.textContent = row.label;
+      tr.append(th);
+      row.values.forEach(value => {
+        const td = document.createElement("td");
+        td.textContent = value;
+        if (value === "Included" || value === "Unlimited") td.className = "comparison-included";
+        if (value === "Not included") td.className = "comparison-excluded";
+        tr.append(td);
+      });
+      tbody.append(tr);
+    });
+    const actionRow = document.createElement("tr");
+    const actionHeading = document.createElement("th");
+    actionHeading.scope = "row";
+    actionHeading.textContent = "Get this plan";
+    actionRow.append(actionHeading);
+    ordered.forEach(p => {
+      const td = document.createElement("td");
+      const link = document.createElement("a");
+      link.className = "btn btn-primary comparison-cta";
+      const tier = String(p.tier || "").toUpperCase();
+      if (tier === "ENTERPRISE") {
+        link.href = "early-access.html";
+        link.textContent = "Discuss your plan";
+      } else if (p.account_type === "INDIVIDUAL") {
+        link.href = "mailto:support@zivas.app?subject=ZIVAS%20independent%20educator%20subscription";
+        link.textContent = tier === "FREE" ? "Get started free" : "Enquire now";
+      } else {
+        link.href = "https://zivas.app/";
+        link.target = "_blank";
+        link.rel = "noopener noreferrer";
+        link.textContent = tier === "FREE" ? "Get started free" : "Subscribe";
+      }
+      td.append(link);
+      actionRow.append(td);
+    });
+    tbody.append(actionRow);
+    table.append(tbody);
+    tableWrap.append(table);
+    root.append(tableWrap);
+    status.hidden = true;
   }
-  tabs.forEach(tab => tab.addEventListener("click",() => { account = tab.dataset.account; tabs.forEach(item => item.setAttribute("aria-pressed",String(item === tab))); render(); }));
-  fetch(endpoint,{headers:{Accept:"application/json"}}).then(response => { if (!response.ok) throw new Error("Plan request failed"); return response.json(); }).then(data => { if (!Array.isArray(data)) throw new Error("Invalid plan response"); plans = data; render(); }).catch(() => { status.hidden = false; status.className = "pricing-error"; status.textContent = "We couldn't load live plan details right now. Please contact support@zivas.app or request a guided discussion with our team."; });
+  fetch(endpoint,{headers:{Accept:"application/json"}})
+    .then(response => { if (!response.ok) throw new Error("Plan request failed (" + response.status + ")"); return response.json(); })
+    .then(data => { if (!Array.isArray(data)) throw new Error("Invalid plan response"); render(data); })
+    .catch(() => {
+      status.hidden = false;
+      status.className = "pricing-error";
+      status.textContent = "We couldn't load the live plan comparison right now. Please refresh or contact support@zivas.app.";
+    });
 })();
-</script>
+</script>>
 </body></html>
