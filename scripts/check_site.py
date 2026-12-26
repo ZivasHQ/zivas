@@ -98,6 +98,17 @@ class PageParser(HTMLParser):
         if self.in_jsonld:
             self.jsonld_text += data
 
+# Pricing page must use one live three-tier comparison, not dead audience filters.
+pricing_markup = (ROOT / "pricing.html").read_text(encoding="utf-8")
+if "</script>>" in pricing_markup:
+    errors.append("pricing.html: malformed script closing tag (extra >)")
+if 'data-account=' in pricing_markup or 'class="pricing-controls"' in pricing_markup:
+    errors.append("pricing.html: obsolete account filter controls are still present")
+if 'id="pricing-plans" class="pricing-comparison-host"' not in pricing_markup:
+    errors.append("pricing.html: missing dedicated comparison host")
+if "monthly_price_kobo" not in pricing_markup or "yearly_price_kobo" not in pricing_markup:
+    errors.append("pricing.html: live monthly/yearly plan pricing fields are not rendered")
+
 parsers = {}
 titles, descriptions = {}, {}
 for page in PAGES:
