@@ -758,7 +758,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 }
 @media(prefers-reduced-motion:reduce){.feature-card,.service,.status-card,.contact-card{transition:none}}
 /* ZIVAS v0.1 design system — token-led sitewide presentation. */
-:root{color-scheme:light;--navy:var(--zv-navy);--navy-2:var(--zv-navy);--ink:var(--zv-navy);--body:var(--zv-slate);--muted:var(--zv-slate);--accent:var(--zv-teal);--accent-strong:var(--zv-teal-deep);--accent-soft:var(--zv-ice);--line:var(--zv-border);--paper:var(--zv-white-cool);--white:#fff;--max:var(--zv-container);--radius:var(--zv-corner);--shadow:none;--font:var(--zv-font);--display:var(--zv-font)}
+:root{color-scheme:light;--navy:var(--zv-navy);--navy-2:var(--zv-navy);--ink:var(--zv-navy);--body:var(--zv-slate);--muted:var(--zv-slate);--accent:var(--zv-teal);--accent-strong:var(--zv-teal-deep);--accent-soft:var(--zv-ice);--line:var(--zv-border);--paper:var(--zv-white-cool);--white:var(--zv-white);--max:var(--zv-container);--radius:var(--zv-corner);--shadow:none;--font:var(--zv-font);--display:var(--zv-font)}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:88px}
 body,button,input,select,textarea{font-family:var(--zv-font)!important}
@@ -768,21 +768,21 @@ h1{font-size:var(--zv-h1-size);font-weight:700;line-height:1.1;letter-spacing:-.
 h2{font-size:var(--zv-h2-size);font-weight:700;line-height:1.1;letter-spacing:-.02em}
 h3{font-size:var(--zv-h3-size);font-weight:600;line-height:1.2;letter-spacing:-.02em}
 p{max-width:65ch;font-size:var(--zv-body-size);line-height:1.6}
-.page-hero,.hero,.v2-hero{background:var(--zv-navy)!important;color:#fff!important}
+.page-hero,.hero,.v2-hero{background:var(--zv-navy)!important;color:var(--zv-white)!important}
 .page-hero p,.hero-copy>p,.v2-hero-lead,.section.dark p{color:var(--zv-on-navy-muted)!important}
 .section{padding:var(--zv-space-7) 0;background:var(--zv-white-cool)}
 .section.soft{background:var(--zv-ice)!important}
-.section.dark{background:var(--zv-navy)!important;color:#fff}
+.section.dark{background:var(--zv-navy)!important;color:var(--zv-white)}
 .site-header{background:var(--zv-navy)!important;border-bottom:1px solid var(--zv-navy-border)!important;box-shadow:none!important;backdrop-filter:none!important}
 .nav-links a{color:var(--zv-on-navy-muted)}
 .nav-links a:hover,.nav-links a[aria-current=page]{color:var(--zv-teal)!important}
 .btn{border-radius:var(--zv-corner);box-shadow:none!important}
 .btn-primary{background:var(--zv-teal)!important;color:var(--zv-navy)!important}
 .btn-primary:hover{background:var(--zv-teal-hover)!important;color:var(--zv-navy)!important}
-.btn-outline{border:1px solid var(--zv-on-navy-muted);color:#fff}
+.btn-outline{border:1px solid var(--zv-on-navy-muted);color:var(--zv-white)}
 .btn-secondary{border:1px solid var(--zv-navy);color:var(--zv-navy);background:transparent}
 .feature-card,.solution-card,.service,.contact-card,.status-card,.pricing-comparison-wrap,.shot-card,.product-frame,.visual-note,.cta-band,.faq-item,.team-card{border-radius:var(--zv-corner)!important;box-shadow:none!important}
-.feature-card,.service,.contact-card,.status-card,.faq-item,.team-card{background:#fff;border:1px solid var(--zv-border)}
+.feature-card,.service,.contact-card,.status-card,.faq-item,.team-card{background:var(--zv-white);border:1px solid var(--zv-border)}
 .solution,.workflow article,.principle-grid article{background:var(--zv-navy-surface)!important;border-color:var(--zv-navy-border)!important;box-shadow:none!important}
 .cta-band,.pricing-contact{background:var(--zv-navy)!important;box-shadow:none!important;border-radius:var(--zv-corner)!important}
 .eyebrow,.eyebrow-dark,.team-role,.status-label,.pill{font-size:var(--zv-label-size);font-weight:600;letter-spacing:.14em}
@@ -795,12 +795,12 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 .team-photo img{width:100%;height:100%;object-fit:cover}
 .team-socials{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:12px;background:var(--zv-navy);opacity:0;visibility:hidden;transition:opacity .2s ease,visibility .2s ease}
 .team-card:hover .team-socials,.team-card:focus-within .team-socials{opacity:1;visibility:visible}
-.team-socials a{display:grid;place-items:center;width:44px;height:44px;border:1px solid var(--zv-on-navy-muted);border-radius:50%;color:#fff;text-decoration:none;font-weight:700}
-.team-socials a:hover,.team-socials a:focus-visible{background:var(--zv-teal-deep);outline:2px solid #fff;outline-offset:2px}
+.team-socials a{display:grid;place-items:center;width:44px;height:44px;border:1px solid var(--zv-on-navy-muted);border-radius:50%;color:var(--zv-white);text-decoration:none;font-weight:700}
+.team-socials a:hover,.team-socials a:focus-visible{background:var(--zv-teal-deep);outline:2px solid var(--zv-white);outline-offset:2px}
 .team-card-copy{padding:0;background:transparent!important}
 .team-card-copy h3{font-size:var(--zv-h3-size);margin:0 0 var(--zv-space-2)}
 .team-card-copy p{color:var(--zv-slate);margin:0}
-.footer{background:var(--zv-navy)!important;color:#fff}
+.footer{background:var(--zv-navy)!important;color:var(--zv-white)}
 .footer p,.footer a{color:var(--zv-on-navy-muted)}
 img{max-width:100%;height:auto}
 @media(max-width:600px){.wrap{width:calc(100% - 32px)}.section{padding:var(--zv-space-6) 0}.team-grid{grid-template-columns:1fr;gap:var(--zv-space-6)}.team-portrait{width:min(100%,240px)}.page-hero{padding:var(--zv-space-6) 0}.nav-wrap{gap:12px}}
@@ -825,3 +825,21 @@ img{max-width:100%;height:auto}
 :where(.feature-card,.service,.solution,.workflow article,.principle-grid article,.status-card,.contact-card,.faq-item,.team-card,.shot-card,.pricing-note,.pricing-contact){background-image:none!important}
 :where(.feature-card,.service,.solution,.workflow article,.principle-grid article,.status-card,.contact-card,.faq-item,.team-card,.shot-card,.pricing-note){box-shadow:none!important}
 @media(max-width:820px){.nav-links{background:var(--zv-navy)!important;border-color:var(--zv-navy-border)!important}}
+
+
+/* Global hard rules from the ZIVAS style brief. */
+*,*::before,*::after{font-family:var(--zv-font)!important;font-style:normal!important;box-shadow:none!important}
+*:not(.team-portrait):not(.team-photo):not(.team-socials):not(.team-socials a){border-radius:var(--zv-corner)!important}
+*::before,*::after{background-image:none!important;box-shadow:none!important}
+html,body{background:var(--zv-white-cool)!important;color:var(--zv-navy)!important}
+body{text-align:left!important}
+h1,h2,h3{color:var(--zv-navy);font-weight:700}
+p,li{color:var(--zv-slate)}
+.page-hero,.hero,.hero-institutional,.v2-hero,.section.dark,.footer,.cta-band,.pricing-contact{background:var(--zv-navy)!important;color:var(--zv-white)!important}
+.page-hero p,.hero-copy>p,.v2-hero-lead,.section.dark p,.footer p,.footer a{color:var(--zv-on-navy-muted)!important}
+.section,.v2-section{background:var(--zv-white-cool)!important}
+.section.soft{background:var(--zv-ice)!important}
+.feature-card,.service,.contact-card,.status-card,.faq-item,.team-card,.pricing-comparison-wrap{background:var(--zv-white)!important;border:1px solid var(--zv-border)!important}
+.solution,.workflow article,.principle-grid article{background:var(--zv-navy-surface)!important;border-color:var(--zv-navy-border)!important;color:var(--zv-white)!important}
+.team-portrait,.team-photo,.team-socials{border-radius:50%!important}
+@media(max-width:600px){.team-grid{grid-template-columns:1fr}.team-card{display:block}}
