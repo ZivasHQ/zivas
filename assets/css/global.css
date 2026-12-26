@@ -466,3 +466,24 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 .pricing-contact a{color:#7ce3d1;font-weight:800}
 @media(max-width:900px){.pricing-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.v2-pricing-preview-inner{align-items:flex-start;flex-direction:column}}
 @media(max-width:600px){.pricing-grid{grid-template-columns:1fr}.pricing-controls{align-items:flex-start;flex-direction:column}.pricing-tabs{width:100%}.pricing-tab{flex:1}.v2-pricing-preview-inner{padding:27px 22px}}
+
+
+/* Three-tier live pricing comparison */
+.pricing-comparison-wrap{width:100%;overflow-x:auto;border:1px solid #dbe6e3;border-radius:16px;background:#fff;box-shadow:0 12px 32px rgba(7,27,42,.045)}
+.pricing-comparison{width:100%;min-width:680px;border-collapse:separate;border-spacing:0;text-align:center}
+.pricing-comparison th,.pricing-comparison td{padding:16px 18px;border-bottom:1px solid #edf1ef;color:#425b65;font-size:13px;vertical-align:middle}
+.pricing-comparison thead th{width:27%;padding:24px 18px;background:#f8fbfa}
+.pricing-comparison thead th:first-child{width:19%;text-align:left;color:#526872;font-size:12px}
+.pricing-comparison thead th strong{display:block;color:#102b38;font-size:20px}
+.pricing-comparison thead th.is-featured{background:#eff8f5;border-top:3px solid #0b8b7b}
+.pricing-comparison .comparison-tier{display:inline-block;margin:9px 0;padding:5px 9px;border-radius:999px;background:#e4f5ef;color:#087e73;font-size:9px;font-weight:850;text-transform:uppercase}
+.pricing-comparison .comparison-price{display:block;color:#092536;font-size:27px;font-weight:850;letter-spacing:-.04em}
+.pricing-comparison thead small{display:block;color:#71828a;font-size:11px}
+.pricing-comparison .comparison-yearly{display:block;margin-top:9px;color:#526872;font-size:12px;font-weight:700}
+.pricing-comparison tbody th{min-width:160px;text-align:left;color:#183644;font-weight:700}
+.pricing-comparison tbody td{font-weight:600}
+.pricing-comparison .comparison-included{color:#087e73}
+.pricing-comparison .comparison-excluded{color:#9a6870}
+.pricing-comparison tbody tr:last-child th,.pricing-comparison tbody tr:last-child td{border-bottom:0;background:#fbfdfc}
+.pricing-comparison .comparison-cta{display:inline-flex;justify-content:center;white-space:nowrap;padding:11px 16px;font-size:11px}
+@media(max-width:600px){.pricing-comparison-wrap{border-radius:12px}.pricing-comparison th,.pricing-comparison td{padding:13px 12px}}
