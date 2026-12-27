@@ -969,3 +969,9 @@ p,.section p,.prose p,.lead,.section p.lead{font-size:15px;line-height:1.65}
   .cta-band,.pricing-contact{padding:20px}
   .footer{padding-top:34px}
 }
+
+/* Additional dark components used on the educator and homepage layouts. */
+.ai-lecturer-panel{background:var(--zv-navy);color:var(--zv-white);border:1px solid var(--zv-navy-border);box-shadow:none}
+.ai-lecturer-panel h1,.ai-lecturer-panel h2,.ai-lecturer-panel h3,.ai-lecturer-panel h4{color:var(--zv-white)}
+.ai-lecturer-panel p,.ai-lecturer-panel li,.ai-lecturer-panel small{color:var(--zv-on-navy-muted)}
+.ai-lecturer-panel a:not(.btn){color:var(--zv-teal)}
