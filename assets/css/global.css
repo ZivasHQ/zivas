@@ -985,3 +985,9 @@ p,.section p,.prose p,.lead,.section p.lead{font-size:15px;line-height:1.65}
 .v2-final-cta>.wrap{background:var(--zv-navy);color:var(--zv-white);border:1px solid var(--zv-navy-border);border-radius:4px}
 .v2-art-caption{background:var(--zv-navy);border-color:var(--zv-navy-border);backdrop-filter:none}
 .v2-image-tag{background:var(--zv-navy);box-shadow:none;border:1px solid var(--zv-navy-border);border-radius:4px}
+
+/* Final removal of leftover gradient treatments from shared components. */
+.v2-hero:before{display:none;background:none}
+.feature-card-ai{background:#fff;border-color:var(--zv-border);box-shadow:none}
+.team-photo{background:var(--zv-ice)}
+.workflow article{background:var(--zv-navy-surface);border-top:2px solid var(--zv-teal);border-radius:4px;box-shadow:none}
