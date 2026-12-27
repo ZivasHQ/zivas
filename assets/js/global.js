@@ -15,9 +15,9 @@
       toggle.setAttribute("aria-expanded", String(open));
     });
 
-    nav.querySelectorAll("a").forEach((link) => link.addEventListener("click", closeMenu));
+    nav.querySelectorAll("a").forEach((link) => link.addEventListener("click", () => {\n      nav.querySelectorAll(".nav-group[open]").forEach((group) => group.removeAttribute("open"));\n      closeMenu();\n    }));
     document.addEventListener("keydown", (event) => {
-      if (event.key === "Escape") closeMenu();
+      if (event.key === "Escape") {\n        nav.querySelectorAll(".nav-group[open]").forEach((group) => group.removeAttribute("open"));\n        closeMenu();\n      }
     });
     document.addEventListener("click", (event) => {
       if (!nav.contains(event.target) && !toggle.contains(event.target)) closeMenu();
@@ -29,7 +29,7 @@
     const href = link.getAttribute("href") || "";
     const page = href.split("#")[0] || "index.html";
     if (page === currentPage && !href.includes("#")) {
-      link.setAttribute("aria-current", "page");
+      {\n        link.setAttribute("aria-current", "page");\n        const group = link.closest(".nav-group");\n        if (group) group.setAttribute("open", "");\n      }
     }
   });
 
